@@ -73,12 +73,39 @@ apps/accounting/
   their Telegram account through a one-time `/link <code>` command that
   resolves to a `TelegramLink` row.
 
-### Development
+### Quick start with Docker
+
+From `apps/accounting/`:
+
+```bash
+# Everything (Postgres, Redis, NestJS API, Next.js web)
+docker compose up --build
+
+# Just the UI — fastest way to see the dashboard, uses seeded mock data
+docker compose up --build web
+
+# Just infra, run the apps locally with pnpm
+docker compose up -d postgres redis
+```
+
+Then open:
+
+- **Web** → http://localhost:3000
+- **API** → http://localhost:4000/health
+- **Postgres** → `localhost:5432` (user `acc`, pass `acc`, db `accounting`)
+- **Redis** → `localhost:6379`
+
+The API container runs `prisma db push` on boot so the schema is materialized
+without needing a migrations folder. Edits under `web/app`, `web/components`,
+`web/lib`, `api/src`, and `prisma/` are bind-mounted into the containers for
+hot reload.
+
+### Local development (no Docker)
 
 ```bash
 pnpm install
-docker compose up -d postgres redis   # local infra
-pnpm --filter @acc/api prisma migrate dev
+docker compose up -d postgres redis   # just the infra
+pnpm --filter @acc/api exec prisma migrate dev --schema=../prisma/schema.prisma
 pnpm dev                              # runs web + api concurrently
 ```
 
