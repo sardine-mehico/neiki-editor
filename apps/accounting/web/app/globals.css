@@ -1,0 +1,53 @@
+/* @design-ref DesignSystem.md — global tokens + base resets. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ring: 79 70 229; /* indigo-600 */
+  }
+
+  html,
+  body {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-page text-slate-900 antialiased;
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+
+  /* Tabular numbers everywhere financial data appears. */
+  .tabular,
+  [data-tabular] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom scrollbar — thin, neutral. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 rounded-full border-2 border-transparent bg-clip-padding;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-300;
+  }
+}
+
+@layer utilities {
+  .hairline {
+    @apply border border-slate-200;
+  }
+  .hairline-b {
+    @apply border-b border-slate-200;
+  }
+  .hairline-t {
+    @apply border-t border-slate-200;
+  }
+  .hairline-r {
+    @apply border-r border-slate-200;
+  }
+}

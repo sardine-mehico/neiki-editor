@@ -1,0 +1,19 @@
+{
+  "name": "@acc/root",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter ./web --filter ./api dev",
+    "build": "pnpm -r --filter ./web --filter ./api build",
+    "lint": "pnpm -r --filter ./web --filter ./api lint",
+    "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --schema=prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "prisma": "^5.18.0",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=20.10"
+  }
+}
